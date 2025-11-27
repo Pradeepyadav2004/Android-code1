@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity7"
+    android:orientation="vertical"
+    android:layout_gravity="center">
+
+
+    <ImageView
+        android:id="@+id/img"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:src="@drawable/pk"
+        android:maxWidth="50dp"
+        android:maxHeight="50dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="20dp" />
+
+    <TextView
+        android:id="@+id/name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Student Name"
+        android:layout_gravity="center"
+        android:layout_marginTop="20dp"
+        android:textSize="25dp"
+        android:textStyle="bold"/>
+    <EditText
+        android:id="@+id/edtname"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:textSize="15dp"
+        android:padding="20dp"
+        android:layout_margin="20dp"/>
+    <TextView
+        android:id="@+id/Rgn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Registration No"
+        android:layout_gravity="center"
+        android:textSize="25dp"
+        android:textStyle="bold"/>
+    <EditText
+        android:id="@+id/edtRgn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:textSize="15dp"
+        android:padding="20dp"
+        android:layout_margin="20dp"/>
+    <TextView
+        android:id="@+id/Attandance"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Overall Attendance"
+        android:layout_gravity="center"
+        android:textSize="25dp"
+        android:textStyle="bold"/>
+    <EditText
+        android:id="@+id/OverA"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:textSize="15dp"
+        android:padding="20dp"
+        android:layout_margin="20dp"/>
+    <TextView
+        android:id="@+id/yAttandance"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Your Attendance"
+        android:layout_gravity="center"
+        android:textSize="25dp"
+        android:textStyle="bold"/>
+    <EditText
+        android:id="@+id/edtAt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:textSize="15dp"
+        android:padding="20dp"
+        android:layout_margin="20dp"/>
+    <Button
+        android:id="@+id/btn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Check Eligibility"
+        android:layout_gravity="center"
+        android:layout_marginTop="20dp"/>
+
+
+
+
+// Kotlin 
+
+
+package com.example.project1
+
+import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+
+class MainActivity7 : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+//        enableEdgeToEdge()
+        setContentView(R.layout.activity_main7)
+        val img = findViewById<ImageView>(R.id.img)
+        val edtName = findViewById<EditText>(R.id.edtname)
+        val edtRgn = findViewById<EditText>(R.id.edtRgn)
+        val edtOverA = findViewById<EditText>(R.id.OverA)
+        val edtYourA = findViewById<EditText>(R.id.edtAt)
+        val btnCheck = findViewById<Button>(R.id.btn)
+
+        btnCheck.setOnClickListener {
+
+            val name = edtName.text.toString()
+            val rgn = edtRgn.text.toString()
+            val overallAttendance = edtOverA.text.toString()
+            val yourAttendance = edtYourA.text.toString()
+
+            if (name.isEmpty() || rgn.isEmpty() || overallAttendance.isEmpty() || yourAttendance.isEmpty()) {
+                Toast.makeText(this, "Please enter all fields", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            val yourA = yourAttendance.toInt()
+            val overallA = overallAttendance.toInt()
+
+            if (yourA >= overallA) {
+                Toast.makeText(this, "$name is Eligible!", Toast.LENGTH_LONG).show()
+            } else {
+                Toast.makeText(this, "$name is Not Eligible!", Toast.LENGTH_LONG).show()
+            }
+        }
+
+    }
+}
+
+
+
+
+
+
+
+
+
+</LinearLayout>
